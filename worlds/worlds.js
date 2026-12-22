@@ -1,0 +1,8 @@
+/* 첫 화면에 보이는 작품 목록.
+   status: "open"      설정집을 볼 수 있음
+           "preparing" 설정집을 만드는 중 (작품 출시 여부와는 상관없습니다)
+           "hidden"    목록에서 숨김 */
+window.WORLDS = [
+  { title: "멸망 이후의 세계", genre: "좀비 아포칼립스", path: "", status: "preparing", color: "#7f8f6a" },
+  { title: "폭군의 유일한 거짓말 탐지기", genre: "로맨스 판타지", line: "모두를 속이는 폭군이 내게만 거짓말하지 않는다.", path: "worlds/tyrant/", status: "open", color: "#a8485a" }
+];

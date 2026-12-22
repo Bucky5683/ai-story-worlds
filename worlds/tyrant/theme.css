@@ -1,0 +1,9 @@
+/* 「폭군의 유일한 거짓말 탐지기」 분위기: 낮의 황궁, 대리석과 와인색 휘장 */
+@import url("https://fonts.googleapis.com/css2?family=Song+Myung&family=Gothic+A1:wght@400;600&display=swap");
+:root{
+  --bg:#efebf1; --surface:#e2dbe6; --line:#c5b8c9;
+  --text:#291320; --muted:#654e5d; --accent:#7c1a34; --on-accent:#fff7f2;
+  --font-title:"Song Myung","Nanum Myeongjo",serif;
+  --font-body:"Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --title-weight:400;
+}

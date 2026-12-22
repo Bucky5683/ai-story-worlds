@@ -1,0 +1,16 @@
+/* 작품의 분위기를 정하는 파일. 값만 바꾸면 됩니다. */
+@import url("https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;600&display=swap");
+:root{
+  --bg:#f3f1f6;          /* 배경 */
+  --surface:#e4e0ea;     /* 카드와 상자 */
+  --line:#c3bccd;        /* 구분선 */
+  --text:#262130;        /* 글자 */
+  --muted:#5f576d;       /* 보조 글자 */
+  --accent:#5b3f8c;      /* 강조색 */
+  --on-accent:#ffffff;   /* 강조색 위의 글자 */
+  --font-title:"Gowun Batang",serif;
+  --font-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --title-weight:700;
+  --radius:10px;         /* 모서리 둥글기 */
+  --hero-image-shade:rgba(243,241,246,.6);  /* 첫 화면 이미지 위에 덮는 색 */
+}
