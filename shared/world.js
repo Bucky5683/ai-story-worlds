@@ -135,7 +135,10 @@
             h("h3", {}, p.name), h("p", { class: "role" }, p.role),
             q.text && h("blockquote", { lang: q.lang }, q.text, q.translation && h("small", { lang: "ko" }, q.translation)),
             paras(p.text),
-            h("dl", { class: "facts" }, (p.facts || []).flatMap(([k, v]) => [h("dt", {}, k), h("dd", {}, v)])))));
+            h("dl", { class: "facts" }, (p.facts || []).flatMap(([k, v]) => [h("dt", {}, k), h("dd", {}, v)]))),
+          p.board && h("figure", { class: "sheet" },
+            h("a", { href: "images/" + p.board, target: "_blank", rel: "noopener" }, h("img", { src: "images/" + p.board, alt: p.name + " 디자인보드", width: 1620, height: 1080 })),
+            h("figcaption", {}, "디자인보드를 누르면 크게 볼 수 있습니다."))));
         if (move) panel.scrollIntoView({ block: "nearest" });
       };
       const shelf = h("div", { class: s.layout === "cards" ? "cards" : "shelf" }, people.map(p =>

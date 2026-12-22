@@ -19,6 +19,7 @@ window.WORLD = {
 
   about: { title: "작품 소개 제목", text: ["첫 문단.", "둘째 문단."] },
 
+  // 인물에 board: "파일이름.webp"를 적으면 프로필 아래에 디자인보드가 나옵니다.
   characters: {
     title: "등장인물",
     layout: "cards",         // "spines"(책등) 또는 "cards"(카드)

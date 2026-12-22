@@ -138,6 +138,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .profile .in>.role{color:var(--muted);margin-top:4px}
 .profile blockquote{margin:22px 0;font-family:var(--font-title);font-size:clamp(1.15rem,2.8vw,1.4rem);line-height:1.6;color:var(--accent)}
 .profile blockquote small{display:block;font-family:var(--font-body);font-size:.92rem;color:var(--muted);margin-top:4px}
+.sheet{grid-column:1/-1;padding:0 clamp(16px,4vw,44px) clamp(20px,4vw,36px)}
+.sheet img{display:block;width:100%;height:auto;border-radius:var(--radius)}
+.sheet figcaption{margin-top:8px;color:var(--muted);font-size:.9rem}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line);font-size:.96rem}
 .facts dt{color:var(--muted);white-space:nowrap}
 
@@ -205,6 +208,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .places .place:first-child .pic{aspect-ratio:21/9}
   .places .place:last-child:nth-child(even){grid-column:1/-1}
   .places .place:last-child:nth-child(even) .pic{aspect-ratio:21/9}
+  .sheet{padding-top:36px}
   .atlas{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:32px}
   .map-info{padding-top:56px}
   .map-info .pic{aspect-ratio:4/3}
