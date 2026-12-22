@@ -76,12 +76,13 @@
     const view = (i, focus) => {
       const v = views[i];
       tabs.forEach((t, k) => t.setAttribute("aria-pressed", String(k === i)));
-      pins = v.pins.map(p => [p, p.plain ? h("span", { class: "map-label", style: { left: p.x + "%", top: p.y + "%" } }, p.label) : h("button", {
+      pins = v.pins.map(p => [p, v.directory ? h("button", { type: "button", class: "zone", "aria-pressed": "false", onclick: () => pick(p.place) }, h("b", {}, p.label || p.place), h("span", {}, p.note)) : p.plain ? h("span", { class: "map-label", style: { left: p.x + "%", top: p.y + "%" } }, p.label) : h("button", {
         type: "button", class: "pin" + (p.view != null ? " go" : "") + (p.below ? " below" : ""), style: { left: p.x + "%", top: p.y + "%" },
         "aria-pressed": p.place ? "false" : null,
         onclick: () => p.view != null ? view(p.view, true) : pick(p.place)
       }, p.label || p.place, p.view != null && h("small", {}, "확대해서 보기"))]);
-      board.replaceChildren(h("img", { src: "images/" + v.image, alt: v.alt }), ...pins.map(p => p[1]));
+      board.classList.toggle("directory", !!v.directory);
+      board.replaceChildren(...(v.directory ? [h("p", { class: "sign" }, v.directory)] : [h("img", { src: "images/" + v.image, alt: v.alt })]), ...pins.map(p => p[1]));
       pick(v.start);
       if (focus) tabs[i].focus({ preventScroll: true });
     };
@@ -102,8 +103,16 @@
     },
 
     /* 세력처럼 이름, 대표, 설명이 나란히 가는 목록 */
-    world: s => h("div", {}, h("div", { class: "prose" }, paras(s.text)), h("dl", { class: "groups" }, (s.groups || []).map(g =>
+    world: s => h("div", {}, h("div", { class: "prose" }, paras(s.text)),
+      s.timeline && h("ol", { class: "timeline" }, s.timeline.map(([k, v]) => h("li", {}, h("b", {}, k), h("span", {}, v)))), h("dl", { class: "groups" }, (s.groups || []).map(g =>
       h("div", {}, h("dt", {}, g.name), h("dd", {}, h("b", {}, g.who), h("p", {}, g.text)))))),
+
+    /* 적이나 괴물처럼 그림, 등급, 설명이 함께 가는 도감 */
+    outside: s => h("div", {}, s.scenes && h("div", { class: "vista" }, s.scenes.map(x => picture("pic", x.image, x.alt))),
+      h("div", { class: "prose" }, paras(s.text)),
+      h("ul", { class: "threats" }, s.list.map(x => h("li", {}, picture("pic", x.image, x.name),
+        h("div", {}, h("h3", {}, x.name), h("p", { class: "level" }, x.level), h("p", {}, x.text))))),
+      s.note && h("p", { class: "hint" }, s.note)),
 
     /* 대사를 누르면 판정이 나오는 체험. verdict에는 verdicts에 적은 이름을 씁니다. */
     truth: s => h("ol", { class: "truths" }, s.lines.map(l => {
@@ -136,6 +145,7 @@
             q.text && h("blockquote", { lang: q.lang }, q.text, q.translation && h("small", { lang: "ko" }, q.translation)),
             paras(p.text),
             h("dl", { class: "facts" }, (p.facts || []).flatMap(([k, v]) => [h("dt", {}, k), h("dd", {}, v)]))),
+          p.scenes && h("ul", { class: "scenes" }, p.scenes.map(x => h("li", {}, picture("pic", x.image, p.name + ", " + x.label), h("span", {}, x.label)))),
           p.board && h("figure", { class: "sheet" },
             h("a", { href: "images/" + p.board, target: "_blank", rel: "noopener" }, h("img", { src: "images/" + p.board, alt: p.name + " 디자인보드", width: 1620, height: 1080 })),
             h("figcaption", {}, "디자인보드를 누르면 크게 볼 수 있습니다."))));
@@ -158,7 +168,7 @@
         const a = ((order.length % 2 ? -90 : -135) + 360 / order.length * i) * Math.PI / 180;
         pos[p.id] = [Math.max(-2, Math.min(102, C[0] + 70 * Math.cos(a))), C[1] + 46 * Math.sin(a)];
       });
-      extra.forEach((p, i) => { pos[p.id] = [100 / (extra.length + 1) * (i + 1), 94]; });
+      extra.forEach((p, i) => { pos[p.id] = [extra.length > 2 ? 100 / extra.length * (i + .5) : 100 / (extra.length + 1) * (i + 1), 94]; });
       const NS = "http://www.w3.org/2000/svg";
       const svg = document.createElementNS(NS, "svg");
       svg.setAttribute("viewBox", "0 0 100 100"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("aria-hidden", "true");

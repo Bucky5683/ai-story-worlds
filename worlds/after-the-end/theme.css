@@ -1,0 +1,23 @@
+/* 「멸망 이후의 세계」 분위기: 방벽 안은 볕 드는 콘크리트, 방벽 밖은 어두운 폐허 */
+@import url("https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600&display=swap");
+:root{
+  --bg:#dfe2d9; --surface:#ced3c6; --line:#a7ae9d;
+  --text:#1c221c; --muted:#4d554b; --accent:#982a15; --on-accent:#fff6ee;
+  --font-title:"Black Han Sans","Noto Sans KR",sans-serif;
+  --font-body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --title-weight:400; --radius:0px;
+}
+/* 흰 배경의 인물 그림을 콘크리트 벽에 스며들게 합니다 */
+.spine,.profile .pic,.threats .pic{isolation:isolate}
+.spine .face img,.profile .pic img,.threats .pic img{mix-blend-mode:multiply}
+.profile .pic{min-height:0}
+.cards .spine{aspect-ratio:4/5}
+
+/* 방벽 밖 */
+#outside{--bg:#141a17;--surface:#aab1a0;--line:#3a443d;--text:#e9ece2;--muted:#a9b3a6;--accent:#f0a742;background:var(--bg);color:var(--text);border:0;position:relative}
+#outside::before,#outside::after{content:"";position:absolute;inset-inline:0;height:14px;background:repeating-linear-gradient(-45deg,#e0a02c 0 18px,#1b1b18 18px 36px)}
+#outside::before{top:0}#outside::after{bottom:0}
+
+/* 서울 지도는 이름표가 많아 작게 보여줍니다 */
+@media(max-width:1080px){.board .pin{min-height:32px;padding:3px 8px;font-size:.86rem}.board .pin small{display:none}}
+@media(max-width:420px){.board .pin{min-height:28px;padding:1px 5px;font-size:.76rem}}

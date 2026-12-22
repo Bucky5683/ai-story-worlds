@@ -9,6 +9,7 @@
 | `index.html`, `worlds/worlds.js` | 첫 화면과 작품 목록 |
 | `shared/` | 모든 작품이 함께 쓰는 디자인과 기능 |
 | `worlds/tyrant/` | 「폭군의 유일한 거짓말 탐지기」 설정집 |
+| `worlds/after-the-end/` | 「멸망 이후의 세계」 설정집 |
 | `worlds/_template/` | 새 작품을 만들 때 복사하는 빈 틀 |
 
 작품 폴더 안의 파일은 네 가지입니다.
