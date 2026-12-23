@@ -1,0 +1,19 @@
+/* 「악역들의 스승」 분위기: 눈 내리는 밤, 별관 서재 */
+@import url("https://fonts.googleapis.com/css2?family=Diphylleia&family=IBM+Plex+Sans+KR:wght@400;600&display=swap");
+:root{
+  --bg:#0f0b08; --surface:#1d1610; --line:#43362a;
+  --text:#eee4d2; --muted:#b3a48c; --accent:#c6a260; --on-accent:#17100a;
+  --font-title:"Diphylleia","Nanum Myeongjo",serif;
+  --font-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+
+/* 장소 그림이 16:9라서 양옆이 잘리지 않게 합니다. */
+.map-info .pic{aspect-ratio:16/9}
+
+/* 첫 화면: 표지와 같은 글씨체와 색. 인물이 보이도록 아래쪽과 오른쪽만 어둡게 합니다. */
+.hero h1,.hero-text .lead,h2,h3{font-weight:400;font-synthesis:none}
+.hero h1{color:#ead9b5;text-shadow:0 2px 18px #000}
+.hero-text{text-shadow:0 1px 10px #000,0 0 2px #000}
+.hero-text .sub{color:var(--text)}
+.hero .art::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(14,11,8,.82) 24%,rgba(14,11,8,0) 58%)}
+.hero .art.small::after{background:linear-gradient(0deg,var(--bg) 2%,rgba(14,11,8,.75) 16%,rgba(14,11,8,0) 38%)}

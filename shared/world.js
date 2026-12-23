@@ -98,7 +98,7 @@
       h("div", {}, h("h3", {}, c.title), h("ul", {}, c.items.map(x => h("li", {}, x)))))),
 
     places: s => {
-      const card = p => h("article", { class: "place" }, picture("pic", p.image, p.name), h("h3", {}, p.name), h("p", {}, p.text));
+      const card = p => h("article", { class: "place" }, picture("pic", p.image, p.name), h("h3", {}, p.name), h("p", {}, p.text), p.more && h("div", { class: "place-more" }, picture("pic", p.more.image, p.more.label), h("p", { class: "hint" }, p.more.label)));
       return s.map ? placeMap(s, card) : h("div", { class: "places" }, s.list.map(card));
     },
 
@@ -145,7 +145,7 @@
             q.text && h("blockquote", { lang: q.lang }, q.text, q.translation && h("small", { lang: "ko" }, q.translation)),
             paras(p.text),
             h("dl", { class: "facts" }, (p.facts || []).flatMap(([k, v]) => [h("dt", {}, k), h("dd", {}, v)]))),
-          p.scenes && h("ul", { class: "scenes" }, p.scenes.map(x => h("li", {}, picture("pic", x.image, p.name + ", " + x.label), h("span", {}, x.label)))),
+          p.scenes && h("ul", { class: "scenes" + (s.scenes === "tall" ? " tall" : "") }, p.scenes.map(x => h("li", {}, picture("pic", x.image, p.name + ", " + x.label), h("span", {}, x.label)))),
           p.board && h("figure", { class: "sheet" },
             h("a", { href: "images/" + p.board, target: "_blank", rel: "noopener" }, h("img", { src: "images/" + p.board, alt: p.name + " 디자인보드", width: 1620, height: 1080 })),
             h("figcaption", {}, "디자인보드를 누르면 크게 볼 수 있습니다."))));
@@ -219,7 +219,7 @@
   if (W.showPlaceholders === false) document.body.classList.add("no-placeholders");
   const shown = W.sections.filter(s => s.show !== false && W[s.id] && draw[s.id]);
 
-  const hero = h("header", { class: "hero" + (W.hero.layout === "poster" ? " poster" : "") }, picture("art", W.hero.image, ""),
+  const hero = h("header", { class: "hero" + (W.hero.layout === "poster" ? " poster" : "") + (W.hero.imageSmall ? " has-small" : "") }, picture("art", W.hero.image, ""), W.hero.imageSmall && picture("art small", W.hero.imageSmall, ""),
     h("div", { class: "wrap hero-in" }, h("h1", {}, (W.hero.titleLines || [W.title]).flatMap((l, i) => i ? [h("br"), l] : [l])),
       h("div", { class: "hero-text" }, h("p", { class: "lead" }, W.hero.lead.flatMap((l, i) => i ? [h("br"), l] : [l])),
         W.hero.verdict && h("p", { class: "seal" }, W.hero.verdict), W.hero.sub && h("p", { class: "sub" }, W.hero.sub), play())));

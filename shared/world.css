@@ -42,6 +42,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .play:hover{filter:brightness(1.1)}
 .play-wait{display:inline-block;margin-top:28px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;font-size:.94rem}
 
+/* 첫 화면: 휴대폰에서는 세로 그림을 위에, 글자를 아래에 둡니다 (hero.imageSmall) */
+.hero .art.small{display:none}
+@media(max-width:760px){
+  .hero.has-small{min-height:0;display:block}
+  .hero.has-small .art{display:none}
+  .hero.has-small .art.small{display:block;position:relative;aspect-ratio:2/3}
+  .hero.has-small .hero-in{display:block;margin-top:-22vw;padding-block:0 44px}
+  .hero.has-small h1{writing-mode:horizontal-tb;justify-self:start;font-size:clamp(2.6rem,14.5vw,5rem);letter-spacing:-.02em;white-space:nowrap;margin-bottom:18px}
+}
+
 /* 첫 화면: 세로 표지를 자르지 않고 보여주는 모양 (hero.layout: "poster") */
 .hero.poster{min-height:0;display:flex;flex-direction:column}
 .hero.poster .art{position:relative;inset:auto;aspect-ratio:2/3}
@@ -91,6 +101,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* 장소 */
 .places{display:grid;gap:44px}
 .place .pic{aspect-ratio:16/9;margin-bottom:16px}
+.place-more{margin-top:20px}
+.place-more .pic{margin-bottom:6px}
 .place h3{font-size:1.3rem}
 .place p{color:var(--muted);margin-top:6px;max-width:34em}
 
@@ -146,6 +158,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .spine .bands::before,.spine .bands::after{content:"";position:absolute;inset-inline:0;height:1px;background:var(--accent)}
 .spine .bands::before{top:7px}.spine .bands::after{bottom:7px}
 .spine .name{position:absolute;inset:40px 0;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-family:var(--font-title);font-weight:var(--title-weight);font-size:clamp(1.1rem,3.6vw,1.75rem);letter-spacing:.08em;color:var(--spine-text,#fff)}
+.shelf .spine .face:not([data-empty])~.name{justify-content:flex-end;align-items:center;color:#fbf3e2;text-shadow:0 1px 8px #000,0 0 2px #000}
 .spine[aria-expanded=true]{flex-grow:1.55}
 @media(hover:hover){.spine:hover{flex-grow:1.35}.spine[aria-expanded=true]:hover{flex-grow:1.55}}
 /* 인물: 카드형 */
@@ -169,6 +182,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .sheet figcaption{margin-top:8px;color:var(--muted);font-size:.9rem}
 .scenes{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 clamp(16px,4vw,44px) clamp(20px,4vw,36px)}
 .profile .scenes .pic{aspect-ratio:4/3;min-height:0}
+.scenes.tall .pic,.profile .scenes.tall .pic{aspect-ratio:3/4}
+.scenes.tall:has(li:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}
+@media(max-width:600px){.scenes.tall:has(li:nth-child(4)),.scenes.tall:has(li:nth-child(4):last-child){grid-template-columns:repeat(2,1fr)}}
 .scenes li{max-width:420px}
 .scenes span{display:block;margin-top:6px;color:var(--muted);font-size:.9rem}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line);font-size:.96rem}
