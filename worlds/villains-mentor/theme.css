@@ -17,3 +17,4 @@
 .hero-text .sub{color:var(--text)}
 .hero .art::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(14,11,8,.82) 24%,rgba(14,11,8,0) 58%)}
 .hero .art.small::after{background:linear-gradient(0deg,var(--bg) 2%,rgba(14,11,8,.75) 16%,rgba(14,11,8,0) 38%)}
+.hero-text a{text-shadow:none}
