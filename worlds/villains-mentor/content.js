@@ -2,7 +2,7 @@
    이 저장소는 누구나 볼 수 있습니다. 공개해도 되는 설정만 적으세요. */
 window.WORLD = {
   title: "악역들의 스승",
-  playUrl: "",               // 크랙 작품 주소를 넣으면 '크랙에서 플레이하기' 버튼이 나타납니다.
+  playUrl: "https://crack.wrtn.ai/detail/6b2a238b972a3a69a8a5f28c",
   showPlaceholders: false,
   footer: "「악역들의 스승」의 인물, 단체, 지명은 모두 허구입니다.",
 
