@@ -8,7 +8,7 @@
 |---|---|
 | `index.html`, `worlds/worlds.js` | 첫 화면과 작품 목록 |
 | `shared/` | 모든 작품이 함께 쓰는 디자인과 기능 |
-| `worlds/tyrant/` | 「폭군의 유일한 거짓말 탐지기」 설정집 |
+| `worlds/tyrant/` | 「나에게만 거짓말하지 않는 폭군」 설정집 |
 | `worlds/after-the-end/` | 「멸망 이후의 세계」 설정집 |
 | `worlds/_template/` | 새 작품을 만들 때 복사하는 빈 틀 |
 
@@ -23,7 +23,7 @@
 
 `images/` 폴더에 정해진 이름으로 파일을 넣으면 "이미지 준비 중" 자리가 자동으로 바뀝니다. 확장자는 webp, png, jpg 중 아무거나 됩니다. 용량이 작은 webp를 권합니다.
 
-「폭군의 유일한 거짓말 탐지기」에서 쓰는 이름: `hero`(표지 2:3), `kaiel`, `lucian`, `elion`, `serena`(인물), `board-` 뒤에 인물 이름을 붙인 파일(디자인보드 3:2), `office`, `ballroom`, `garden`, `moonlight`, `cathedral`, `archive`, `north`(장소 16:9), `map-empire.svg`, `map-palace.svg`(지도 4:3), `share.jpg`(링크를 공유할 때 보이는 그림).
+「나에게만 거짓말하지 않는 폭군」에서 쓰는 이름: `hero`(표지 2:3), `kaiel`, `lucian`, `elion`, `serena`(인물), `board-` 뒤에 인물 이름을 붙인 파일(디자인보드 3:2), `office`, `ballroom`, `garden`, `moonlight`, `cathedral`, `archive`, `north`(장소 16:9), `map-empire.svg`, `map-palace.svg`(지도 4:3), `share.jpg`(링크를 공유할 때 보이는 그림).
 
 책등에서 얼굴이 잘리면 `content.js`의 해당 인물에 `focus: "50% 10%"`처럼 위치를 적어 조절합니다.
 
