@@ -2,7 +2,7 @@
    이 저장소는 누구나 볼 수 있습니다. 공개해도 되는 설정만 적으세요. */
 window.WORLD = {
   title: "월식루의 객",
-  playUrl: "",
+  playUrl: "https://crack.wrtn.ai/detail/6b35b303641fc7b29c128255",
   showPlaceholders: false,
   footer: "「월식루의 객」은 가상의 조선을 배경으로 한 이야기이며, 인물과 장소는 모두 허구입니다.",
 
