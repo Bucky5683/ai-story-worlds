@@ -26,7 +26,7 @@
 
 「나에게만 거짓말하지 않는 폭군」에서 쓰는 이름: `hero`(표지 2:3), `kaiel`, `lucian`, `elion`, `serena`(인물), `board-` 뒤에 인물 이름을 붙인 파일(디자인보드 3:2), `office`, `ballroom`, `garden`, `moonlight`, `cathedral`, `archive`, `north`(장소 16:9), `map-empire.svg`, `map-palace.svg`(지도 4:3), `share.jpg`(링크를 공유할 때 보이는 그림).
 
-「월식루의 객」에서 쓰는 이름: `hero`(표지 2:3), `gaek`, `yunseul`, `ihyeon`(인물), `gaek-sly`, `gaek-flutter`, `gaek-cold`(표정 4:3), `board-gaek`(디자인보드 16:9), `house`, `room`, `lair`, `street`, `thatched`, `tiled`(장소 16:9), `share.jpg`.
+「월식루의 객」에서 쓰는 이름: `hero`(표지 2:3), `gaek`(인물), `gaek-sly`, `gaek-flutter`, `gaek-cold`(표정 4:3), `board-gaek`(디자인보드 16:9), `house`, `room`, `lair`, `street`, `thatched`, `tiled`(장소 16:9), `share.jpg`.
 
 책등에서 얼굴이 잘리면 `content.js`의 해당 인물에 `focus: "50% 10%"`처럼 위치를 적어 조절합니다.
 

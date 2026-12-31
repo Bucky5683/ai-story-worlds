@@ -157,6 +157,8 @@
           "aria-label": p.name + ", " + p.role + ". 프로필 보기",
           style: { "--cloth": p.color, "--focus": p.focus, "--spine-text": p.textColor }, onclick: () => open(p.id, true)
         }, picture("face", p.image, ""), h("span", { class: "bands" }), h("span", { class: "name" }, p.name))));
+      /* 인물이 한 명이면 고르는 카드 없이 프로필을 바로 보여줍니다. */
+      if (people.length === 1) { open(people[0].id); box.append(panel); return box; }
       box.append(shelf, h("p", { class: "hint" }, s.hint), panel);
       return box;
     },

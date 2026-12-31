@@ -26,6 +26,4 @@
 .spine .face img,.profile .pic img{mix-blend-mode:multiply}
 .sheet img{mix-blend-mode:multiply}
 .map-info .pic{aspect-ratio:16/9}
-
-/* 휴대폰에서도 인물 세 장을 한 줄에 둡니다 */
-@media(max-width:600px){.cards{grid-template-columns:repeat(3,1fr);gap:8px}.cards .spine .name{padding:10px 6px}}
+#characters .profile{margin-top:0}
