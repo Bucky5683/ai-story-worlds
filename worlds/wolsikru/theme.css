@@ -1,0 +1,31 @@
+/* 「월식루의 객」 분위기: 달 없는 밤하늘, 붉은 등, 인물은 한지 위에 */
+@import url("https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap");
+:root{
+  --bg:#080915; --surface:#151524; --line:#34303f;
+  --text:#efe6e0; --muted:#b5a9ab; --accent:#ee7565; --on-accent:#1c0708;
+  --font-title:"Gowun Batang","Nanum Myeongjo",serif;
+  --font-body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --title-weight:700;
+}
+.play,.truths button,.seal{font-synthesis:none}
+
+/* 첫 화면: 표지의 밤하늘이 배경으로 이어지고, 제목은 현판처럼 세로로 씁니다 */
+.hero.poster .art{border-radius:0;background:none}
+.hero.poster .art::after{display:block;background:linear-gradient(0deg,var(--bg),transparent 14%)}
+.hero.poster h1{color:#f6ece4}
+@media(min-width:761px){
+  .hero.poster .art::after{background:linear-gradient(0deg,var(--bg),transparent 14%),linear-gradient(90deg,var(--bg),transparent 16%),linear-gradient(270deg,var(--bg),transparent 10%)}
+  .hero.poster .hero-in{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:flex-end;gap:44px}
+  .hero.poster h1{writing-mode:vertical-rl;font-size:clamp(3.6rem,7vw,5.6rem);letter-spacing:.08em;line-height:1.1;white-space:nowrap}
+  .hero.poster .hero-text{margin-top:0}
+}
+
+/* 인물: 흰 배경의 그림이 한지에 스며들게 합니다 */
+#characters{--bg:#e6ddd2;--surface:#d9cdc0;--line:#b9a99b;--text:#2a1519;--muted:#62494b;--accent:#8a1f2d;--on-accent:#fff6ee;background:var(--bg);color:var(--text)}
+.spine,.profile .pic{isolation:isolate}
+.spine .face img,.profile .pic img{mix-blend-mode:multiply}
+.sheet img{mix-blend-mode:multiply}
+.map-info .pic{aspect-ratio:16/9}
+
+/* 휴대폰에서도 인물 세 장을 한 줄에 둡니다 */
+@media(max-width:600px){.cards{grid-template-columns:repeat(3,1fr);gap:8px}.cards .spine .name{padding:10px 6px}}
